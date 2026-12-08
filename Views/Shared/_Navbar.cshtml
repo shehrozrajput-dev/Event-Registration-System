@@ -1,0 +1,107 @@
+﻿<header>
+
+    <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container-fluid px-lg-5">
+
+            <!-- Logo -->
+            <a class="navbar-brand text-white fw-bold fs-3" asp-controller="Home" asp-action="Index">
+                <i class="bi bi-calendar-event text-primary me-2"></i>
+                EventHub
+            </a>
+
+            <!-- Mobile Toggle -->
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <!-- Navbar Content -->
+            <div class="collapse navbar-collapse" id="mainNavbar">
+
+                <!-- Navigation Links -->
+                <ul class="navbar-nav mx-auto gap-lg-3">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" asp-controller="Home" asp-action="Index">
+                            Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Event" asp-action="AddEvent">
+                            Events
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <a class="nav-link" asp-controller="UserRegistration" asp-action="MyRegistrations">
+                                My Registrations
+                            </a>
+                        }
+
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="About">
+                            About
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="Contact">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+                <!-- Search -->
+                <form class="d-flex me-lg-3 my-3 my-lg-0" asp-controller="Home" asp-action="Index" method="get">
+
+                    <div class="search-box">
+
+                        <i class="bi bi-search"></i>
+
+                        <input type="text" name="searchName" placeholder="Search events..." class="search-input" value="@ViewBag.search"/>
+
+                    </div>
+
+                </form>
+
+                <!-- Authentication Buttons -->
+                <div class="d-flex gap-2">
+
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <span class="navbar-text text-white me-3">Welcome, @User.Identity.Name</span>
+
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit" class="btn btn-outline-danger">Logout </button>
+
+                            </form>
+                        }
+
+                        else
+                        {
+                            <a asp-controller="Account" asp-action="Login" class="btn login-btn">Login</a>
+
+                            <a asp-controller="Account" asp-action="Register" class="btn register-btn">Register</a>
+                        }
+
+                    
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>

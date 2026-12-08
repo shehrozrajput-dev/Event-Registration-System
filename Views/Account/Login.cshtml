@@ -1,0 +1,73 @@
+﻿@model Evebt_Registration_System.Models.LoginViewModel
+
+
+<div class="container">
+
+	<div class="row justify-content-center">
+
+		<div class="col-md-8 col-lg-7">
+
+			<div class="card shadow-sm">
+
+				<div class="card-header bg-primary text-black">
+
+					<h4 class="mb-0">Login Page</h4>
+
+				</div>
+
+				<form method="post" asp-action="Login" asp-controller="Account">
+
+					<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+					@Html.AntiForgeryToken()
+
+					<div class="mb-3">
+
+						<label class="form-label">Email</label>
+
+						<input type="email" asp-for="Email" class="form-control" />
+
+						<span asp-validation-for="Email" class="text-danger"></span>
+
+					</div>
+
+
+					<div class="mb-3">
+
+						<label class="form-label">Password</label>
+
+						<input type="password" asp-for="Password" class="form-control" />
+
+						<span asp-validation-for="Password" class="text-danger"></span>
+
+					</div>
+
+
+					<button type="submit" class="btn btn-outline-primary">Login</button>
+
+					<a asp-action="Register" asp-controller="Account" class="btn btn-outline-danger">Don't Hav An Account? Register</a>
+
+				</form>
+
+
+			</div>
+
+		</div>
+
+	</div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

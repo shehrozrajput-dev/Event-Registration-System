@@ -1,0 +1,189 @@
+﻿@model Evebt_Registration_System.Models.UserEvents
+
+
+@{
+	ViewData["Title"] = "Update Eevnt";
+
+}
+
+
+
+<div class="container mt-4">
+
+	<div class="card shadow">
+
+		
+		<div class="card-header bg-primary text-white">
+
+			<h4>Welcome to Update Event Page</h4>
+
+								
+		</div>
+
+
+		<div class="card-body">
+
+		
+			<form method="post" asp-action="UpdateEvent" asp-controller="Event" enctype="multipart/form-data">
+
+				<input type="hidden" value="@Model.Id" name="id" />
+
+				<input type="hidden" value="@Model.eventImage" name="eventImage" />
+
+			
+				<div class="mb-3">
+
+					<label asp-for="Title" class="form-control">Event Title</label>
+
+					<input asp-for="Title" class="form-control" />
+
+					<span asp-validation-for="Title" class="text-danger"></span>
+
+
+				</div>
+
+
+				<div class="mb-3">
+
+					<label asp-for="Description" class="form-label">Description</label>
+
+					<input asp-for="Description" class="form-control" />
+
+					<span asp-validation-for="Description" class="text-danger"></span>
+				</div>
+
+				<div class="mb-3">
+
+					<label asp-for="Location" class="form-label">Location</label>
+
+					<input asp-for="Location" class="form-control" />
+
+					<span asp-validation-for="Location" class="text-danger"></span>
+
+				</div>
+
+				<div class="mb-3">
+
+					<label asp-for="EventDate" class="form-label">Event Date</label>
+
+					<input asp-for="EventDate" class="form-control" />
+
+					<span asp-validation-for="EventDate" class="text-danger"></span>
+
+				</div>
+
+				
+				<div class="mb-3">
+
+					<label asp-for="StartTime" class="form-label">Start Time</label>
+
+					<input asp-for="StartTime" class="form-control" />
+
+					<span asp-validation-for="StartTime" class="text-danger"></span>
+
+				</div>
+
+
+
+				<div class="mb-3">
+
+					<label asp-for="EndTime" class="form-label">End Time</label>
+
+					<input asp-for="EndTime" class="form-control" />
+
+					<span asp-validation-for="EndTime" class="text-danger"></span>
+
+				</div>
+
+				
+				<div class="mb-3">
+
+					<label asp-for="TotalSeats" class="form-label">Total Seats</label>
+
+					<input asp-for="TotalSeats" class="form-control" />
+
+					<span asp-validation-for="TotalSeats" class="text-danger"></span>
+
+				</div>
+
+				
+				<div class="mb-3">
+
+					<label asp-for="AvailableSeats" class="form-label">Available Seats</label>
+
+					<input asp-for="AvailableSeats" class="form-control" />
+
+					<span asp-validation-for="AvailableSeats" class="text-danger"></span>
+
+				</div>
+
+				
+				<div class="mb-3">
+
+					<label asp-for="CreatedAt" class="form-label">Created At</label>
+
+					<input asp-for="CreatedAt" class="form-control" />
+
+					<span asp-validation-for="CreatedAt" class="text-danger"></span>
+
+				</div>
+
+				
+				<div class="mb-3">
+
+					<label asp-for="IsActive" class="form-label">Is Active</label>
+
+					<input asp-for="IsActive" class="form-control" />
+
+					<span asp-validation-for="IsActive" class="text-danger"></span>
+
+				</div>
+
+
+				@if (!string.IsNullOrEmpty(Model.eventImage))
+				{
+					<div class="mb-3">
+
+						<label asp-for="eventImage" class="form-label">Current Image</label>
+
+						<br />
+
+						<img src="@Model.eventImage" width="120" height="120" style="object-fit: cover;" />
+
+					</div>
+
+				}
+
+				<div class="mb-3">
+
+					<label class="form-label">Event Image</label>
+					<input type="file" name="imageFile" class="form-control" accept=".jpg,.jpeg,.png,.jfif" />
+				</div>
+
+
+				<button type="submit" class="btn btn-warning">Update Event</button>
+
+			</form>
+
+
+
+		</div>
+
+	</div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

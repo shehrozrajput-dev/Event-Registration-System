@@ -1,0 +1,257 @@
+﻿@model  List<Evebt_Registration_System.Models.UserEvents>
+
+<!-- Hero Section -->
+<section class="hero-section">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <h1>
+                Event Registration
+                <span>System</span>
+            </h1>
+
+            <p>
+                Discover amazing events, register effortlessly,
+                and be part of something great!
+            </p>
+
+            <div class="hero-buttons">
+
+                <a asp-controller="UserRegistration"
+                   asp-action="AddUserRegistration"
+                   class="btn browse-btn">
+                    <i class="bi bi-calendar-event"></i>
+                    Browse Events
+                </a>
+
+                <a href="#upcoming-events"
+                   class="btn learn-btn">
+                    <i class="bi bi-play-fill"></i>
+                    Learn More
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- Upcoming Events Section -->
+
+<section class="upcoming-section" id="upcoming-events">
+
+    <div class="container">
+
+        <!-- Section Heading -->
+
+        <div class="section-heading">
+
+            <h2>
+                <i class="bi bi-calendar3"></i>
+                Upcoming Events
+            </h2>
+
+            <a asp-controller="Events" asp-action="Index">
+                View All Events <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <!-- Event Cards -->
+
+        <div class="row g-2">
+
+            <!-- Events -->
+
+            @foreach (var userEvent in Model)
+            {
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="event-card">
+
+                    <div class="event-image">
+                    
+                            @if(userEvent.eventImage != null)
+                            {
+                                <img src="@userEvent.eventImage" width="100", height="100" style="object-fit: cover;"/>
+                            }
+                            else
+                            {
+                                <span>No Image Found</span>
+                            }
+
+                        <div class="event-date">
+
+                            <span>@userEvent.EventDate</span>
+                            
+                        </div>
+
+                    </div>
+
+                    <div class="event-content">
+
+                        <h5>@userEvent.Title</h5>
+
+                        <p>
+                            <i class="bi bi-geo-alt-fill"></i>
+                            @userEvent.Location
+                        </p>
+
+                        <p>
+                            <i class="bi bi-clock"></i>
+                            @userEvent.StartTime AM - @userEvent.EndTime PM
+                        </p>
+
+                        <div class="event-seats">
+                            <span>
+                                <i class="bi bi-people-fill"></i>
+                                @userEvent.TotalSeats Seats
+                            </span>
+
+                            <span>@userEvent.AvailableSeats Available</span>
+                        </div>
+
+                        <a asp-controller="Event"
+                           asp-action="ViewEventDetail"
+                           asp-route-id="@userEvent.Id"
+                           class="btn view-details-btn">
+                            View Details <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+            
+        }
+
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- Footer Section -->
+
+<footer class="main-footer">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <!-- About -->
+            <div class="col-lg-4 col-md-6">
+
+                <h3 class="footer-logo">
+                    <i class="bi bi-calendar-event"></i>
+                    EventHub
+                </h3>
+
+                <p>
+                    Discover amazing events, connect with people
+                    and make unforgettable memories with EventHub.
+                </p>
+
+            </div>
+
+            <!-- Quick Links -->
+            <div class="col-lg-3 col-md-6">
+
+                <h5>Quick Links</h5>
+
+                <ul class="footer-links">
+
+                    <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+
+                    <li><a asp-controller="Events" asp-action="Index">Events</a></li>
+
+                    <li><a asp-controller="Registrations" asp-action="MyRegistrations">My Registrations</a></li>
+
+                    <li><a asp-controller="Home" asp-action="About">About Us</a></li>
+
+                </ul>
+
+            </div>
+
+            <!-- Contact -->
+            <div class="col-lg-3 col-md-6">
+
+                <h5>Contact Us</h5>
+
+                <p><i class="bi bi-envelope"></i> info@eventhub.com</p>
+
+                <p><i class="bi bi-telephone"></i> +92 300 1234567</p>
+
+                <p><i class="bi bi-geo-alt"></i> Hyderabad, Pakistan</p>
+
+            </div>
+
+            <!-- Social Media -->
+            <div class="col-lg-2 col-md-6">
+
+                <h5>Follow Us</h5>
+
+                <div class="social-links">
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="LinkedIn">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <hr />
+
+        <div class="footer-bottom">
+            <p>© 2026 EventHub. All Rights Reserved.</p>
+        </div>
+
+    </div>
+
+</footer>
+
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+
+
+
+
+
+

@@ -1,0 +1,111 @@
+﻿@model Evebt_Registration_System.Models.EventRegistration
+
+
+    @{
+        ViewData["Title"] = "Event Registration";
+    }
+
+    <div class="container py-5">
+
+        <div class="row justify-content-center">
+        
+            <div class="col-md-7 col-lg-6">
+
+                <div class="card shadow border-0">
+
+                    <div class="card-header bg-primary text-white text-center py-3">
+
+                        <h3 class="mb-0">Event Registration</h3>
+                        
+                        <p class="mb-0 mt-2">Register yourself for an exciting event!</p>
+                   
+                    </div>
+
+                    <div class="card-body p-4">
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success">
+                            @TempData["Success"]
+                        </div>
+                    }
+
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger">
+                            @TempData["Error"]
+                        </div>
+                    }
+
+                        <form asp-controller="UserRegistration" asp-action="AddUserRegistration" method="post">
+
+                        @Html.AntiForgeryToken()
+
+                            <div class="mb-3">
+
+                                <label class="form-label fw-bold">Select Event</label>
+
+                                <select name="eventId" class="form-control" required>
+
+                                    <option value="">--Select Register Event</option>
+
+                                    @if (ViewBag.UserEvents != null)
+                                    {
+                                        @foreach (var events in ViewBag.UserEvents)
+                                        {
+                                            <option value="@events.Id">
+                                                @events.Title
+                                            </option>
+
+                                        }
+                                    }
+
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="d-grid mt-4">
+
+                                <button type="submit" class="btn btn-primary btn-lg">Register for Event</button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+                <div class="text-center mt-3">
+                    
+                    <a asp-controller="Home" asp-action="Index" class="text-decoration-none">Back to Home</a>
+
+                </div>
+
+            </div>
+        
+        </div>
+
+    </div>
+    ```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

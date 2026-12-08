@@ -1,0 +1,67 @@
+﻿@model Evebt_Registration_System.Models.UserEvents
+
+
+@{
+	ViewData["Title"] = "Event Details";
+}
+
+
+<div class="container">
+
+	<div class="card-shadow-sm">
+
+		<div class="row g-0">
+
+			<div class="col-md-5">
+
+				@if (!string.IsNullOrWhiteSpace(@Model.eventImage))
+				{
+					<img src="@Model.eventImage" alt="@Model.Title" class="card-img-top p-3" style="height: 520px; object-fit: contain;" />
+				}
+				else
+				{
+					<img src="https://placehold.co/400x300?text=No+Image" alt="No Product Image" class="card-img-top p-3" style="height: 520px; object-fit: contain;" />
+				}
+
+			</div>
+
+			<div class="col-md-7">
+
+				<div class="card-body p-4">
+
+					<h2>Event Title: @Model.Title</h2>
+
+					<p>Description: @Model.Description</p>
+
+					<h5>Location: @Model.Location</h5>
+
+					<p>Event Date: @Model.EventDate</p>
+
+					<p>Event Start Time: @Model.StartTime</p>
+					
+					<p>Event End Time: @Model.EndTime</p>
+
+					<p>Total Seats: @Model.TotalSeats</p>
+				
+					<p>Available Seats: @Model.AvailableSeats</p>
+
+					<p>Created At: @Model.CreatedAt</p>
+								
+					<p>Is Active: @Model.IsActive</p>
+
+
+					<a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Back to Home Page</a>
+
+				</div>
+
+			</div>
+
+
+		</div>
+
+	</div>
+
+</div>
+
+
+

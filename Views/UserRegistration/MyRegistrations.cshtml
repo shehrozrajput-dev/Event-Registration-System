@@ -1,0 +1,136 @@
+﻿
+@model List<Evebt_Registration_System.Models.EventRegistration>
+
+@{
+    ViewData["Title"] = "My Registrations";
+}
+
+<div class="container py-5">
+
+    <!-- Page Heading -->
+    <div class="mb-4">
+        <h2 class="fw-bold text-dark">My Registrations</h2>
+        <p class="text-muted">
+            View and manage all your registered events.
+        </p>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="card border-0 shadow-sm text-center py-5">
+            <div class="card-body">
+                <h4 class="fw-bold">No Registrations Yet!</h4>
+                <p class="text-muted">
+                    You haven't registered for any events yet.
+                </p>
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="btn btn-primary mt-2">
+                    Explore Events
+                </a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0 fw-bold">
+                    Registered Events
+                    <span class="badge bg-primary ms-2">
+                        @Model.Count
+                    </span>
+                </h5>
+            </div>
+
+            <div class="card-body p-0">
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle mb-0">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Event Title</th>
+                                <th>Location</th>
+                                <th>Event Date</th>
+                                <th>Registration Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var events in Model)
+                            {
+                                <tr>
+                                    <td class="ps-4 fw-semibold">
+                                        @events.Event.Title
+                                    </td>
+
+                                    <td>
+                                        @events.Event.Location
+                                    </td>
+
+                                    <td>
+                                        @events.Event.EventDate.ToString("dd MMM yyyy")
+                                    </td>
+
+                                    <td>
+                                        @events.RegistrationDate.ToString("dd MMM yyyy")
+                                    </td>
+
+                                    <td>
+                                        @if (events.Status == "Confirmed")
+                                        {
+                                            <span class="badge bg-success">
+                                                Confirmed
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                @events.Status
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+
+                                        @if(events.Status == "Confirmed")
+                                        {
+                                            <form method="post" asp-controller="UserRegistration" asp-action="CancelRegistration">
+
+                                                <input type="hidden" name="registrationId" value="@events.RegistrationId" />
+
+                                                <button type="submit" class="btn btn-primary">Cancel Registration</button>
+                                        
+                                            </form>
+                                        }
+
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                @events.Status
+                                            </span>
+                                        }
+
+                                    </td>
+
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            </div>
+        </div>
+    }
+
+</div>
+```
